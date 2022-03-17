@@ -39,7 +39,7 @@ XP rewards to Facility guards like they are MTF. |
 | scpEscape | bool | Should SCP be able to escape ? (Only work with default SCP) |
 | assistEscapeSurfaceZone | bool | Must the escaped person's allies be at the surface to receive assist escape XP ? |
 | scp106GrabXp | float | XP given to SCP-106 when he grabs someone (not necessarily a kill).
-| warheadScpKillAssist | Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? If true, then every SCP killed by the Alpha Warhead will reward with XP every SCP Foundation staff just like an assisted kill on SCP would. |
+| warheadScpKillAssist | bool | Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? If true, then every SCP killed by the Alpha Warhead will reward with XP every SCP Foundation staff just like an assisted kill on SCP would. |
 | privateStats | List<string> | A list of stats that should be private (don't use translation but rather the key). |
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
