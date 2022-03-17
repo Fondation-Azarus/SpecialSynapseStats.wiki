@@ -23,7 +23,7 @@ This plug-in brings 3 new commands :
 
 ## Configs
 | Config name | Type | Description |
-| :-----------: | :------: | :------ |
+| :------------: | :------: | :------ |
 | disabled | bool | Is the plug-in disabled ? If it is, other plug-ins will still be able to add datas/XP. |
 | utc | int | What UTC timezone should be used for login hours, for example if you live in France `utc` should be equal to `1`. |
 | xpMultiplier | float | All XP will be multiplied by this value, if you want to make a "Double XP event" `xpMultiplier` should be equal to `2`, if you want to disable XP entirely `xpMultiplier` should be equal to `0`. **Don't use a negative value.** |
@@ -32,7 +32,7 @@ This plug-in brings 3 new commands :
 | rXpLevel | float | Adds to the current level's XP needed to get tge next one's. |
 | qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
 | nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
-| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
+| listXpRewardsRoleID | ListXpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
 | xpGeneralPerMinute | float | How much XP should be rewarded to every connected player per minute after the reound started. |
 | guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not 
 
