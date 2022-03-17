@@ -17,7 +17,7 @@ Every datum which isn't handled by this plug-in will also be included (so basica
 
 ## Registered data
 Data are stored using Synapse's DataBase system, they are stored inside inside a `Dictionary`, the `Dictionary` class stores keys and their corresponding value. Both the key and the value are `string`s.
-![Uploading Dictionary Synapse.png…]()
+![Dictionary Synapse](https://user-images.githubusercontent.com/59416055/158857335-75fe71af-17d2-4f24-8c1f-7e95bd7554e1.png)
 _You should use keys when referring to a stat for example when you're translating/configuring._
 
 Data that SpecialSynapseStats handles :
