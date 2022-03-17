@@ -16,10 +16,8 @@ Every datum which isn't handled by this plug-in will also be included (so basica
 ***
 
 ## Registered data
-Data are stored using Synapse's DataBase system, they are stored inside inside a `Dictionnary`, the `Dictionarry` class stores keys and their corresponding value.
-
-
-
+Data are stored using Synapse's DataBase system, they are stored inside inside a `Dictionary`, the `Dictionary` class stores keys and their corresponding value. Both the key and the value are `string`s.
+![Uploading Dictionary Synapse.png…]()
 _You should use keys when referring to a stat for example when you're translating/configuring._
 
 Data that SpecialSynapseStats handles :
@@ -43,6 +41,7 @@ Data that SpecialSynapseStats handles :
 | Kick | Stores the number of times the player got kicked. |
 | Ban | Stores the number of times the player got banned. |
 | Total ban duration | Stores the amount of time (in minutes) the player got banned in total. |
+
 Depending on your configs SpecialSynapseStats can also regiter specific item usage and how many times the player spawned as a specific class, these will be stored with the item/role name as a key.
 
 ***
