@@ -48,196 +48,196 @@ Default configs : (You shouldn't use them without any changes or expect **very**
 disabled: false
 # What's your UTC ? :
 utc: 1
-# XP multiplicator :
-expMultiplier: 1
+# XP multiplier :
+xpMultiplier: 1
 # XP needed for first level :
-firstLevelExpNeeded: 200
+firstLevelXpNeeded: 200
 # Should this plug-in use 'qXpLevel' (if false it will use 'rXpLevel')
 xpRorQ: false
 # Adds to the current level's XP needed to get the next one's :
-rExpLevel: 30
+rXpLevel: 30
 # Multiplies the current level's XP needed to get the next one's :
-qExpLevel: 1.04999995
+qXpLevel: 1.04999995
 # How many levels are necessary to get one big level :
 nmbrLevelNeededBigLevel: 35
 # The amount of XP a specific role or team should get for a specific action :
-listExpRewardsRoleID:
+listXpRewardsRoleID:
 - roleID: 1
   team: SCP
-  survivalExp: 5
-  escapeExp: 100
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 5
+  escapeXp: 100
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     6: 20
     15: 35
-  teamKillExp:
+  teamKillXp:
     MTF: 40
     SCP: 80
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 6
   team: SCP
-  survivalExp: 6
-  escapeExp: 100
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 6
+  escapeXp: 100
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 10
-  teamKillExp:
+  teamKillXp:
     CHI: 40
     SCP: 100
-  scpKillAssistExp: 50
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 50
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 15
   team: SCP
-  survivalExp: 7
-  escapeExp: 0
-  escapeAssistExp: 50
-  captureExp: 50
-  roleIDKillExp:
+  survivalXp: 7
+  escapeXp: 0
+  escapeAssistXp: 50
+  captureXp: 50
+  roleIDKillXp:
     1: 8
-  teamKillExp:
+  teamKillXp:
     CHI: 35
     SCP: 100
-  scpKillAssistExp: 50
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 50
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 0
   team: MTF
-  survivalExp: 7
-  escapeExp: 0
-  escapeAssistExp: 60
-  captureExp: 35
-  roleIDKillExp:
+  survivalXp: 7
+  escapeXp: 0
+  escapeAssistXp: 60
+  captureXp: 35
+  roleIDKillXp:
     1: 10
-  teamKillExp:
+  teamKillXp:
     CHI: 30
     SCP: 100
-  scpKillAssistExp: 50
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 50
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 0
   team: CHI
-  survivalExp: 7
-  escapeExp: 0
-  escapeAssistExp: 20
-  captureExp: 42
-  roleIDKillExp:
+  survivalXp: 7
+  escapeXp: 0
+  escapeAssistXp: 20
+  captureXp: 42
+  roleIDKillXp:
     6: 5
     15: 20
-  teamKillExp:
+  teamKillXp:
     MTF: 30
     SCP: 10
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 0
   team: SCP
-  survivalExp: 2.5
-  escapeExp: 30
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 2.5
+  escapeXp: 30
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 5
     6: 5
     15: 5
-  teamKillExp:
+  teamKillXp:
     CHI: 3
     MTF: 5
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 9
   team: SCP
-  survivalExp: 2.5
-  escapeExp: 30
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 2.5
+  escapeXp: 30
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 5
     6: 5
     15: 5
-  teamKillExp:
+  teamKillXp:
     CHI: 3
     MTF: 5
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 5
   team: SCP
-  survivalExp: 5
-  escapeExp: 50
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 5
+  escapeXp: 50
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 4
     6: 4
     15: 4
-  teamKillExp:
+  teamKillXp:
     CHI: 3
     MTF: 4
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 3
   team: SCP
-  survivalExp: 2
-  escapeExp: 10
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
-  teamKillExp:
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  survivalXp: 2
+  escapeXp: 10
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp: 
+  teamKillXp: 
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 7
   team: SCP
-  survivalExp: 2
-  escapeExp: 0
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
-  teamKillExp:
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  survivalXp: 2
+  escapeXp: 0
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp: 
+  teamKillXp: 
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 17
   team: SCP
-  survivalExp: 2.5
-  escapeExp: 50
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 2.5
+  escapeXp: 50
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 5
     6: 5
     15: 5
-  teamKillExp:
+  teamKillXp:
     CHI: 4
     MTF: 5
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 - roleID: 16
   team: SCP
-  survivalExp: 2.5
-  escapeExp: 50
-  escapeAssistExp: 0
-  captureExp: 0
-  roleIDKillExp:
+  survivalXp: 2.5
+  escapeXp: 50
+  escapeAssistXp: 0
+  captureXp: 0
+  roleIDKillXp:
     1: 5
     6: 5
     15: 5
-  teamKillExp:
+  teamKillXp:
     CHI: 4
     MTF: 5
-  scpKillAssistExp: 0
-  scpEscapeExp: 0
-  warheadExp: 0
+  scpKillAssistXp: 0
+  scpEscapeXp: 0
+  warheadXp: 0
 # XP given to connected players in general :
-expGeneralPerMinute: 7.5
+xpGeneralPerMinute: 7.5
 # Should Facility Guards be considered as a part of the MTF team ? :
 guardMTF: false
 # Can a SCP escape ? :
@@ -245,15 +245,64 @@ scpEscape: true
 # Must the escaped person's allies be at the surface to receive assist escape XP ? :
 assistEscapeSurfaceZone: false
 # XP given to SCP-106 when he grabs someone :
-scp106GrabExp: 6
-# Should killing SCP other than instances count as a kill assist on SCP for SCP Foundation staff ? :
+scp106GrabXp: 6
+# Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? :
 warheadScpKillAssist: true
 # A list of stats that should be private :
 privateStats:
 - ConsentDNT
-- Teamkill(s)
-- Kick(s)
+- Teamkill
+- Kick
 - Ban
 - Total ban duration
 }
 ```
+
+***
+
+## Translations
+
+Default translations :
+```[ENGLISH]
+{
+cantAddDataHint: Welcome, we detected that you enabled 'Do Not Track' which means that we can't store any data from you, please go in your console for more info.
+cantAddDataConsoleMessage: We detected that you enabled 'Do Not Track' which means that we can't store any data from you like the amount of rounds you played or kills you got, it also means you won't be able to use the XP system, however you can give your consent by writing `.ConsentDNT` in this console.
+xpMessage: +%xp%XP
+levelMessage: Level %level%
+bigLevelMessage: Congratulations ! You're prestige %bigLevel% !
+killMessage: Killed %victim%
+escapeMessage: Escaped
+escapeAssistMessage: '%player% escaped'
+captureMessage: '%player% captured'
+scpKillAssistMessage: Assisted kill on SCP
+scpEscapeMessage: SCP escaped
+warheadMessage: Warhead exploded
+scp106grabMessage: none
+consentOkMessage: Your consent was received, you should be able to access new features !
+alreadyGivenConsentErrorMessage: You already gave your consent.
+dNTNotEnabledErrorMessage: You didn't enable the `Do Not Track` parameter. REVOKING YOUR CONSENT WILL IMMEDIATELY DELETE ALL YOUR DATA, WE CAN'T RESTORE THEM AFTERWARDS SO BE SURE YOU REALLY WANT T0 DO THIS BEFORE ENTERING THIS COMMAND.
+revokeDNTAddConfirmationErrorMessage: Add 'Confirmation' to this command before entering it if you're sure you want to revoke your consent. REVOKING YOUR CONSENT WILL IMMEDIATELY DELETE ALL YOUR DATA, WE CAN'T RESTORE THEM AFTERWARDS SO BE SURE YOU REALLY WANT T0 DO THIS BEFORE ENTERING THIS COMMAND.
+revokeDNTOkMessage: Data successfully deleted.
+noPlayerWithIDErrorMessage: No player with this ID was found.
+noPlayerWithNicknameErrorMessage: No player with this nickname was found.
+noPermissionErrorMessage: You need the 'vanilla.PlayerSensitiveDataAccess' to access private stats.
+seeProfilOkMessage: You should see a SSS Profile in 1 second.
+translationDictionnary:
+  First login: First login
+  Playtime: Playtime
+  Prestige: Prestige
+  Level: Level
+  XP: XP
+  Started round: Started round(s)
+  Ended round: Ended round(s)
+  Complete round: Complete round(s)
+  Escape: Escape(s)
+  Kill: Kill(s)
+  Inflicted damage: Inflicted damage(s)
+  Death: Death(s)
+  Received damage: Received damage(s)
+  Teamkill: Teamkill(s)
+  Kick: Kick(s)
+  Ban: Ban(s)
+  Total ban duration: Total ban duration
+}```
