@@ -33,6 +33,27 @@ This plug-in brings 3 new commands :
 | qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
 | nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
 | listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
+| xpGeneralPerMinute | float | How much XP should be rewarded to every connected player per minute after the reound started. |
+| guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not 
+
+
+# Should Facility Guards be considered as a part of the MTF team ? :
+guardMTF: false
+# Can a SCP escape ? :
+scpEscape: true
+# Must the escaped person's allies be at the surface to receive assist escape XP ? :
+assistEscapeSurfaceZone: false
+# XP given to SCP-106 when he grabs someone :
+scp106GrabExp: 6
+# Should killing SCP other than instances count as a kill assist on SCP for SCP Foundation staff ? :
+warheadScpKillAssist: true
+# A list of stats that should be private :
+privateStats:
+- ConsentDNT
+- Teamkill(s)
+- Kick(s)
+
+
 
 exp --> xp (!)
 
