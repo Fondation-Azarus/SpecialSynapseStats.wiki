@@ -16,6 +16,10 @@ Every datum which isn't handled by this plug-in will also be included (so basica
 ***
 
 ## Registered data
+Data are stored using Synapse's DataBase system, they are stored inside inside a `Dictionnary`, the `Dictionarry` class stores keys and their corresponding value.
+
+
+
 _You should use keys when referring to a stat for example when you're translating/configuring._
 
 Data that SpecialSynapseStats handles :
@@ -31,8 +35,15 @@ Data that SpecialSynapseStats handles :
 | Ended round | Stores the number of rounds which ended while the player was connected. |
 | Complete round | Stores the number of "complete rounds" a player played, this number is calculated by taking the minimum between `Started round` and `Ended round`. |
 | Escape | Stores the number of times the player escaped. |
-| 
-
+| Kill | Stores the numbre of kills the player did, it doesn't include teamkills. ||
+| Inflicted damage | Stores the amount of damage the player has afflicted. |
+| Death | Stores the number of deaths the player got. |
+| Received damage | Stores the amount of damage the player suffered. |
+| Teamkill | Stores the number of teamkills. |
+| Kick | Stores the number of times the player got kicked. |
+| Ban | Stores the number of times the player got banned. |
+| Total ban duration | Stores the amount of time (in minutes) the player got banned in total. |
+Depending on your configs SpecialSynapseStats can also regiter specific item usage and how many times the player spawned as a specific class, these will be stored with the item/role name as a key.
 
 ***
 
@@ -64,6 +75,8 @@ This plug-in brings 3 new commands :
 | assistEscapeSurfaceZone | bool | Must the escaped person's allies be at the surface to receive assist escape XP ? |
 | scp106GrabXp | float | XP given to SCP-106 when he grabs someone (not necessarily a kill).
 | warheadScpKillAssist | bool | Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? If true, then every SCP killed by the Alpha Warhead will reward with XP every SCP Foundation staff just like an assisted kill on SCP would. |
+| spawnClassRegister | bool | Should player spawning in a specific class be registered ? |
+| itemUseRegister | bool | Should item usage be registered ? |
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
@@ -274,6 +287,10 @@ assistEscapeSurfaceZone: false
 scp106GrabXp: 6
 # Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? :
 warheadScpKillAssist: true
+# Should player spawning in a specific class be registered ? :
+spawnClassRegister: false
+# Should item usage be registered ? :
+itemUseRegister: false
 # A list of stats that should be private :
 privateStats:
 - ConsentDNT
@@ -288,8 +305,7 @@ privateStats:
 
 ## Translations
 
-Translations Dictionnary :
-As you ay have noticed, at the end of translations there is a list, this list is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
+As you ay have noticed, at the end of translations there is a `Dictionnary` (`translationDictionnary`), this `Dictionnary` is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
 
 
 Default translations :
