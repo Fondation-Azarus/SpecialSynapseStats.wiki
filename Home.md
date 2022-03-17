@@ -27,41 +27,25 @@ This plug-in brings 3 new commands :
 | disabled | bool | Is the plug-in disabled ? If it is, other plug-ins will still be able to add datas/XP. |
 | utc | int | What UTC timezone should be used for login hours, for example if you live in France `utc` should be equal to `1`. |
 | xpMultiplier | float | All XP will be multiplied by this value, if you want to make a "Double XP event" `xpMultiplier` should be equal to `2`, if you want to disable XP entirely `xpMultiplier` should be equal to `0`. **Don't use a negative value.** |
-| firstLevelXpNeeded |  | How much XP is needed to pass first level. |
+| firstLevelXpNeeded | float | How much XP is needed to pass first level. |
 | xpRorQ | bool | Should the plug-in use `qXpLevel` rather than `rXpLevel` ? It will change how much XP needed to pass another level, if you use `qXpLevel` then in order to pass the next level the player will need the amount of XP he needed to get to his current level multiplied by `qXpLevel`, if you use `rXpLevel` then instead of multiplying the amount of XP it will rather be added. |
 | rXpLevel | float | Adds to the current level's XP needed to get tge next one's. |
 | qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
 | nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
-| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
+| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team. |
 | xpGeneralPerMinute | float | How much XP should be rewarded to every connected player per minute after the reound started. |
 | guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not then this plug-in and other ones using it will not give 
 XP rewards to Facility guards like they are MTF. |
-| 
-
-# Should Facility Guards be considered as a part of the MTF team ? :
-guardMTF: false
-# Can a SCP escape ? :
-scpEscape: true
-# Must the escaped person's allies be at the surface to receive assist escape XP ? :
-assistEscapeSurfaceZone: false
-# XP given to SCP-106 when he grabs someone :
-scp106GrabExp: 6
-# Should killing SCP other than instances count as a kill assist on SCP for SCP Foundation staff ? :
-warheadScpKillAssist: true
-# A list of stats that should be private :
-privateStats:
-- ConsentDNT
-- Teamkill(s)
-- Kick(s)
-
-
-
-exp --> xp (!)
+| scpEscape | bool | Should SCP be able to escape ? (Only work with default SCP) |
+| assistEscapeSurfaceZone | bool | Must the escaped person's allies be at the surface to receive assist escape XP ? |
+| scp106GrabXp | float | XP given to SCP-106 when he grabs someone (not necessarily a kill).
+| warheadScpKillAssist | Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? If true, then every SCP killed by the Alpha Warhead will reward with XP every SCP Foundation staff just like an assisted kill on SCP would. |
+| privateStats | List<string> | A list of stats that should be private (don't use translation but rather the key). |
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
 ```[SpecialSynapseStats]
 {
-# Before modifying configs, you should read the GitHub wiki (!), if you have any questions you can always contact me on Discord ! Plug-in disabled ? :
+# Before modifying configs, you should read the GitHub wiki, if you have any questions you can always contact me on Discord ! Plug-in disabled ? :
 disabled: false
 # What's your UTC ? :
 utc: 1
@@ -270,7 +254,7 @@ privateStats:
 - ConsentDNT
 - Teamkill(s)
 - Kick(s)
-- Ban(s)
+- Ban
 - Total ban duration
 }
 ```
