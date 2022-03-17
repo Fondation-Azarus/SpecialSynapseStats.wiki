@@ -2,12 +2,37 @@
 It contains a lot of things that might interest youas a server owner.
 This plug-in can also be included in your own ones if you want to use the stat system.
 
+_I'm not natively English so don't be surprised if you find some errors or weird sentences._
+_When talking about data I will use the word datum for singular and data for plural as it's seems to be the correct way of reffering to these things if I believe the information I've found online._
+
 ***
 
 ## SSS Profile
-The SSS Profile is a list of datas that each connected player has, it contains, but is not limited to, all the datas listed above.
-It can be accessed by the `.SSSProfile` command by other player as well as the player itself.
-The player can see all his datas but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see his private datas (which you can configure).
+The SSS Profile is a list of datum that each player (who hasn't enabled "Do Not Track" (DNT) or who gave consent) has, it contains, but is not limited to, all the datum listed beneath.
+It can be accessed by the `.SSSProfile` command by other players as well as the player itself.
+The player can see all his data but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see his private data (which you can configure).
+Every datum which isn't handled by this plug-in will also be included (so basically every datum is included).
+
+***
+
+## Registered data
+_You should use keys when referring to a stat for example when you're translating/configuring._
+
+Data that SpecialSynapseStats handles :
+| key | Description |
+| :--------: | :------ |
+| ConsentDNT | Stores wether the player gave his consent or not. |
+| First login | Stores the first connection day and hour if the player hasn't enabled "Do Not Track" (DNT) ; otherwise, stores the current day and hour when a player gives his consent. |
+| Playtime | Stores the number of minutes the player played. |
+| BigLevel | Stores the number of BigLevels. |
+| Level | Stores the number of levels. |
+| XP | Stores the amount of XP. |
+| Started round | Stores the number of rounds which started when the player was connected. |
+| Ended round | Stores the number of rounds which ended while the player was connected. |
+| Complete round | Stores the number of "complete rounds" a player played, this number is calculated by taking the minimum between `Started round` and `Ended round`. |
+| Escape | Stores the number of times the player escaped. |
+| 
+
 
 ***
 
@@ -15,7 +40,7 @@ The player can see all his datas but other players (except moderators with the `
 This plug-in brings 3 new commands :
 | Command | Function |
 | :-------------: | :------ |
-| .ConsentDNT | Allows the server to store datas about the player even if the player enabled "DoNotTrack" |
+| .ConsentDNT | Allows the server to store data about the player even if the player enabled "DoNotTrack" |
 | .RevokeConsentDNT | Revokes the player's consent to store data and deletes all his already existing datas. |
 | .SSSProfile {Someone's nickname or ID} {'staff' if you want to see someone else's private stats} | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
 
@@ -39,7 +64,7 @@ This plug-in brings 3 new commands :
 | assistEscapeSurfaceZone | bool | Must the escaped person's allies be at the surface to receive assist escape XP ? |
 | scp106GrabXp | float | XP given to SCP-106 when he grabs someone (not necessarily a kill).
 | warheadScpKillAssist | bool | Should SCP killed by Alpha Warhead other than instances count as a kill assist on SCP for SCP Foundation staff ? If true, then every SCP killed by the Alpha Warhead will reward with XP every SCP Foundation staff just like an assisted kill on SCP would. |
-| privateStats | List<string> | A list of stats that should be private (don't use translation but rather the key). |
+| privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
 ```
@@ -262,6 +287,10 @@ privateStats:
 ***
 
 ## Translations
+
+Translations Dictionnary :
+As you ay have noticed, at the end of translations there is a list, this list is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
+
 
 Default translations :
 ```
