@@ -32,10 +32,11 @@ This plug-in brings 3 new commands :
 | rXpLevel | float | Adds to the current level's XP needed to get tge next one's. |
 | qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
 | nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
-| listXpRewardsRoleID | ListXpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
+| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
 | xpGeneralPerMinute | float | How much XP should be rewarded to every connected player per minute after the reound started. |
-| guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not 
-
+| guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not then this plug-in and other ones using it will not give 
+XP rewards to Facility guards like they are MTF. |
+| 
 
 # Should Facility Guards be considered as a part of the MTF team ? :
 guardMTF: false
