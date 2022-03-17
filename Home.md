@@ -355,3 +355,11 @@ translationDictionnary:
   Total ban duration: Total ban duration
 }
 ```
+
+***
+
+## You want to use this system ?
+This plug-in contains a lot of static method you can easily use in your own plug-ins (like `AddDataFloat` or `AddExp`). 
+Every static method has a summary explaining what it does.
+All you need to do is to add a reference to the `.dll` file in your plug-in (on Visual Studio you can simply right-click on "References" > "Add").
+(If your plug-in uses SpecialSynapseStats then you should always have both `.dll` files in your plugin directory.)
