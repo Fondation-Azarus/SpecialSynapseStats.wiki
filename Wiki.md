@@ -29,11 +29,17 @@ This plug-in brings 3 new commands :
 | xpMultiplier | float | All XP will be multiplied by this value, if you want to make a "Double XP event" `xpMultiplier` should be equal to `2`, if you want to disable XP entirely `xpMultiplier` should be equal to `0`. **Don't use a negative value.** |
 | firstLevelXpNeeded |  | How much XP is needed to pass first level. |
 | xpRorQ | bool | Should the plug-in use `qXpLevel` rather than `rXpLevel` ? It will change how much XP needed to pass another level, if you use `qXpLevel` then in order to pass the next level the player will need the amount of XP he needed to get to his current level multiplied by `qXpLevel`, if you use `rXpLevel` then instead of multiplying the amount of XP it will rather be added. |
+| rXpLevel | float | Adds to the current level's XP needed to get tge next one's. |
+| qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
+| nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
+| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team ID (?). |
 
-Default configs : (You shouldn't use them without any changes)
+exp --> xp (!)
+
+Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
 ```[SpecialSynapseStats]
 {
-# Before modifying configs, you should read the github, if you have any questions you can always contact me on Discord ! Plug-in disabled ? :
+# Before modifying configs, you should read the GitHub wiki (!), if you have any questions you can always contact me on Discord ! Plug-in disabled ? :
 disabled: false
 # What's your UTC ? :
 utc: 1
