@@ -42,7 +42,8 @@ This plug-in brings 3 new commands :
 | privateStats | List<string> | A list of stats that should be private (don't use translation but rather the key). |
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
-```[SpecialSynapseStats]
+```
+[SpecialSynapseStats]
 {
 # Before modifying configs, you should read the GitHub wiki, if you have any questions you can always contact me on Discord ! Plug-in disabled ? :
 disabled: false
@@ -263,7 +264,8 @@ privateStats:
 ## Translations
 
 Default translations :
-```[ENGLISH]
+```
+[ENGLISH]
 {
 cantAddDataHint: Welcome, we detected that you enabled 'Do Not Track' which means that we can't store any data from you, please go in your console for more info.
 cantAddDataConsoleMessage: We detected that you enabled 'Do Not Track' which means that we can't store any data from you like the amount of rounds you played or kills you got, it also means you won't be able to use the XP system, however you can give your consent by writing `.ConsentDNT` in this console.
@@ -305,4 +307,5 @@ translationDictionnary:
   Kick: Kick(s)
   Ban: Ban(s)
   Total ban duration: Total ban duration
-}```
+}
+```
