@@ -17,7 +17,7 @@ This plug-in brings 3 new commands :
 | :-------------: | :------ |
 | .ConsentDNT | Allows the server to store datas about the player even if the player enabled "DoNotTrack" |
 | .RevokeConsentDNT | Revokes the player's consent to store data and deletes all his already existing datas. |
-| .SSSProfile {Someone's nickname or ID} {'staff' if you want to see someone else's private stats} | Shows a SSS profile. Only players with the "vanilla.PlayerSensitiveDataAccess" permission can use the "staff" argument. |
+| .SSSProfile {Someone's nickname or ID} {'staff' if you want to see someone else's private stats} | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
 
 ***
 
@@ -25,7 +25,8 @@ This plug-in brings 3 new commands :
 | Config name | Type | Description |
 | :-------------: | :----: | :------ |
 | disabled | bool | Is the plug-in disabled ? If it is, other plug-ins will still be able to add datas/XP. |
-| utc | int | What UTC timezone should be used for login hours, for example if you live in France this `utc` should be equam to `1`.
+| utc | int | What UTC timezone should be used for login hours, for example if you live in France `utc` should be equal to `1`. |
+| xpMultiplier | float | All XP will be multiplied by this value, if you want to make a "Double XP event" `xpMultiplier` should be equal to `2`, if you want to disable XP entirely `xpMultiplier` should be equal to `0`. **Don't use negative value.** |
 
 Default configs : (You shouldn't use them without any changes)
 ```[SpecialSynapseStats]
