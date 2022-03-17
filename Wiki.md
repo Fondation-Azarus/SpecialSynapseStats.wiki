@@ -24,7 +24,8 @@ This plug-in brings 3 new commands :
 ## Configs
 | Config name | Type | Description |
 | :-------------: | :----: | :------ |
-| disabled | bool | Is the plug-in disabled ? If it is other plug-ins will still be able to add datas/XP.
+| disabled | bool | Is the plug-in disabled ? If it is, other plug-ins will still be able to add datas/XP. |
+| utc | int | What UTC timezone should be used for login hours, for example if you live in France this `utc` should be equam to `1`.
 
 Default configs : (You shouldn't use them without any changes)
 ```[SpecialSynapseStats]
