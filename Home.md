@@ -334,7 +334,7 @@ revokeDNTOkMessage: Data successfully deleted.
 noPlayerWithIDErrorMessage: No player with this ID was found.
 noPlayerWithNicknameErrorMessage: No player with this nickname was found.
 noPermissionErrorMessage: You need the 'vanilla.PlayerSensitiveDataAccess' to access private stats.
-seeProfilOkMessage: You should see a SSS Profile in 1 second.
+seeProfilOkMessage: You should see a SSS Profile.
 translationDictionnary:
   First login: First login
   Playtime: Playtime
