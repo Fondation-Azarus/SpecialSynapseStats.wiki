@@ -80,6 +80,8 @@ This plug-in brings 3 new commands :
 | itemUseRegister | bool | Should item usage be registered ? |
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 
+
+
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
 ```
 [SpecialSynapseStats]
@@ -306,6 +308,7 @@ privateStats:
 
 ## Translations
 
+You can hide the hint message from a player when he receives XP by writing "none".
 As you ay have noticed, at the end of translations there is a `Dictionnary` (`translationDictionnary`), this `Dictionnary` is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
 
 
