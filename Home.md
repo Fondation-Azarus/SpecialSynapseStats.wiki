@@ -69,7 +69,7 @@ This plug-in brings 3 new commands :
 | rXpLevel | float | Adds to the current level's XP needed to get tge next one's. |
 | qXpLevel | float | Multiplies to the current level's XP needed to get tge next one's. |
 | nmbrLevelNeededBigLevel | int | How many levels are necessary to get one big level, "big levels" can be compared to "prestige" in COD games. |
-| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's role ID/team. |
+| listXpRewardsRoleID | List<XpRewardsRoleID> | A list of `XpRewardsRoleID`, depending on the action, plug-ins will access this list to find one `XpRewardsRoleID` corresponding to the player's Role ID/team. |
 | xpGeneralPerMinute | float | How much XP should be rewarded to every connected player per minute after the reound started. |
 | guardMTF | bool | Should Facility Guards be considered as a part of the MTF team ? If not then this plug-in and other ones using it will not give XP rewards to Facility guards like they are MTF. |
 | scpEscape | bool | Should SCP be able to escape ? (Only work with default SCP) |
@@ -80,6 +80,20 @@ This plug-in brings 3 new commands :
 | itemUseRegister | bool | Should item usage be registered ? |
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 
+`XpRewardsRoleID` :
+| Attribute name | Type | Description |
+| :------------: | :------: | :------ |
+| roleID | int | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role ID. |
+| team | Team | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his team if one with his Role ID doesn't exist. |
+| survivalXp | float | The amount of XP rewarded each minute while alive. |
+| escapeXp | float | The amount of XP rewarded for escaping. |
+| escapeAssistXp | float | The amount of XP rewarded to the player's allies when the player escapes, they may need to be in surface zone depending on `assistEscapeSurfaceZone`. |
+| captureXp | float | The amout of XP rewarded for capturing an ennemy and extracting them. |
+| roleIDKillXp | IDictionary<int, float> | A list containing the amout of XP rewarded for killing an ennemy with a specific Role ID. |
+| teamKillXp | IDictionary<Team, float> | A list containing the amout of XP rewarded for killing an ennemy part of a specific Team, only works if this ennemy's Role ID wasn't included in `roleIDKillXp`. |
+| scpKillAssistXp | float | The amount of XP rewarded when one of the player's allies kill a SCP. Depending on `warheadScpKillAssist` the player might get the XP reward if they're part of the SCP foundation staff when the SCP is killed by the Alpha Warhead. |
+| scpEscapeXp | float | The amount of XP rewarded when a SCP escapes. |
+| warheadXp | float | The amount of XP rewarded when the Alpha Warhead explodes. |
 
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
@@ -366,3 +380,5 @@ This plug-in contains a lot of static method you can easily use in your own plug
 Every static method has a summary explaining what it does.
 All you need to do is to add a reference to the `.dll` file in your plug-in (on Visual Studio you can simply right-click on "References" > "Add").
 (If your plug-in uses SpecialSynapseStats then you should always have both `.dll` files in your plugin directory.)
+
+Every static method is accessible through the public `SSSMethods` class.
