@@ -81,8 +81,8 @@ This plug-in brings 3 new commands :
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 
 `XpRewardsRoleID` :
-| Attribute name | Type | Translation | Description
-| :------------: | :------: | :--------: | :------ |
+| Attribute | Type | Translation | Description
+| :------------: | :-----: | :--------: | :------ |
 | roleID | int |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role ID. |
 | team | Team |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his team if one with his Role ID doesn't exist. |
 | survivalXp | float |  | The amount of XP rewarded each minute while alive. |
