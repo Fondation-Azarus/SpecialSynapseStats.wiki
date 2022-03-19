@@ -83,17 +83,17 @@ This plug-in brings 3 new commands :
 `XpRewardsRoleID` :
 | Attribute name | Type | Translation | Description
 | :------------: | :------: | :--------: | :------ |
-| roleID | int | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role ID. |
-| team | Team | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his team if one with his Role ID doesn't exist. |
-| survivalXp | float | The amount of XP rewarded each minute while alive. |
-| escapeXp | float | The amount of XP rewarded for escaping. |
-| escapeAssistXp | float | The amount of XP rewarded to the player's allies when the player escapes, they may need to be in surface zone depending on `assistEscapeSurfaceZone`. |
-| captureXp | float | The amout of XP rewarded for capturing an ennemy and extracting them. |
-| roleIDKillXp | IDictionary<int, float> | A list containing the amout of XP rewarded for killing an ennemy with a specific Role ID. |
-| teamKillXp | IDictionary<Team, float> | A list containing the amout of XP rewarded for killing an ennemy part of a specific Team, only works if this ennemy's Role ID wasn't included in `roleIDKillXp`. |
-| scpKillAssistXp | float | The amount of XP rewarded when one of the player's allies kill a SCP. Depending on `warheadScpKillAssist` the player might get the XP reward if they're part of the SCP foundation staff when the SCP is killed by the Alpha Warhead. |
-| scpEscapeXp | float | The amount of XP rewarded when a SCP escapes. |
-| warheadXp | float | The amount of XP rewarded when the Alpha Warhead explodes. |
+| roleID | int |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role ID. |
+| team | Team |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his team if one with his Role ID doesn't exist. |
+| survivalXp | float |  | The amount of XP rewarded each minute while alive. |
+| escapeXp | float | escapeMessage | The amount of XP rewarded for escaping. |
+| escapeAssistXp | float | escapeAssistMessage | The amount of XP rewarded to the player's allies when the player escapes, they may need to be in surface zone depending on `assistEscapeSurfaceZone`. |
+| captureXp | float | captureMessage | The amout of XP rewarded for capturing an ennemy and extracting them. |
+| roleIDKillXp | IDictionary<int, float> | killMessage | A list containing the amout of XP rewarded for killing an ennemy with a specific Role ID. |
+| teamKillXp | IDictionary<Team, float> | killMessage | A list containing the amout of XP rewarded for killing an ennemy part of a specific Team, only works if this ennemy's Role ID wasn't included in `roleIDKillXp`. |
+| scpKillAssistXp | float | scpKillAssistMessage | The amount of XP rewarded when one of the player's allies kill a SCP. Depending on `warheadScpKillAssist` the player might get the XP reward if they're part of the SCP foundation staff when the SCP is killed by the Alpha Warhead. |
+| scpEscapeXp | float | scpEscapeMessage | The amount of XP rewarded when a SCP escapes. |
+| warheadXp | float | warheadMessage | The amount of XP rewarded when the Alpha Warhead explodes. |
 
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
