@@ -16,7 +16,7 @@ Every datum which isn't handled by this plug-in will also be included (so basica
 ***
 
 ## Registered data
-Data are stored using Synapse's DataBase system, they are stored inside inside a `Dictionary`, the `Dictionary` class stores keys and their corresponding value. Both the key and the value are `string`s.
+Data are stored using Synapse's DataBase system, they are stored inside a `Dictionary`, the `Dictionary` class stores keys and their corresponding value. Both the key and the value are `string`s.
 
 ![Dictionary Synapse](https://user-images.githubusercontent.com/59416055/158857335-75fe71af-17d2-4f24-8c1f-7e95bd7554e1.png)
 
