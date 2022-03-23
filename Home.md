@@ -8,10 +8,15 @@ _When talking about data I will use the word datum for singular and data for plu
 ***
 
 ## SSS Profile
-The SSS Profile is a list of datum that each player (who hasn't enabled "Do Not Track" (DNT) or who gave consent) has, it contains, but is not limited to, all the datum listed beneath.
-It can be accessed by the `.SSSProfile` command by other players as well as the player itself.
-The player can see all his data but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see his private data (which you can configure).
+The SSS Profile is a list of datum that each player (who hasn't enabled "Do Not Track" (DNT) or who gave their consent, these conditions don't apply if you enabled `securityStatsEnabled`) has, it contains, but is not limited to, all the datum listed beneath.
+
+If you enabled `securityStatsEnabled` then every player who connects will receive a SSS Profile if they don't already have one.
+
+It can be accessed by the `.SSSProfile` command by other players (except if the player enabled "Do Not Track" (DNT) and didn't give their consent) as well as the player itself.
+The player can see all their data but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see their private data (which you can configure).
 Every datum which isn't handled by this plug-in will also be included (so basically every datum is included).
+
+
 
 ***
 
@@ -25,8 +30,8 @@ _You should use keys when referring to a stat for example when you're translatin
 Data that SpecialSynapseStats handles :
 | key | Description |
 | :--------: | :------ |
-| ConsentDNT | Stores wether the player gave his consent or not. |
-| First login | Stores the first connection day and hour if the player hasn't enabled "Do Not Track" (DNT) ; otherwise, stores the current day and hour when a player gives his consent. |
+| ConsentDNT | Stores wether the player (who enabled "Do Not Track" (DNT)) gave their consent or not. |
+| First login | Stores the first connection day and hour if the player hasn't enabled "Do Not Track" (DNT) ; otherwise, stores the current day and hour when a player gives their consent. |
 | Playtime | Stores the number of minutes the player played. |
 | BigLevel | Stores the number of BigLevels. |
 | Level | Stores the number of levels. |
@@ -52,8 +57,8 @@ Depending on your configs SpecialSynapseStats can also regiter specific item usa
 This plug-in brings 3 new commands :
 | Command | Function |
 | :-------------: | :------ |
-| .ConsentDNT | Allows the server to store data about the player even if the player enabled "DoNotTrack" |
-| .RevokeConsentDNT | Revokes the player's consent to store data and deletes all his already existing datas. |
+| .ConsentDNT | Allows the server to store data about the player even if the player enabled "DoNotTrack". |
+| .RevokeConsentDNT | Revokes the player's consent to store data and deletes all their already existing data except if you enabled `securityStatsEnabled`, in that case it will reinitialize every dataum except those used for security purposes. |
 | .SSSProfile {Someone's nickname or ID} {'staff' if you want to see someone else's private stats} | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
 
 ***
@@ -79,6 +84,11 @@ This plug-in brings 3 new commands :
 | spawnClassRegister | bool | Should player spawning in a specific class be registered ? |
 | itemUseRegister | bool | Should item usage be registered ? |
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
+| securityStatsEnabled | bool | Should this plug-in create a SSS Profile for security purposes ? If yes, then every player who connects will get a SSS Profile. This SSS Profile might not behave the same way though so setting this to `true` isn't reccomended but if you do there shouldn't be any errors. |
+| securityStats | List<string> | A list of stats that can be used for security purposes, they can be changed in order to store values even if the player enabled "Do Not Track" (DNT) and didn't give their consent. It will only be used if you enabled `securityStatsEnabled`. YOU SHOULDN'T PUT IN THIS LIST STATS WHICH AREN'T USED TO ENSURE SECURITY AS IT'S FORBIDDEN (PLAYERS CAN EASILY VERIFY WHETHER YOU'RE ABUSING OF THIS CONFIG OR NOT). |
+| xpConsoleColor | string | In what color should XP console messages be sent ? |
+| levelConsoleColor | string | In what color should level console messages be sent ? |
+| bigLevelConsoleColor | string | In what color should big level console messages be sent ? |
 
 `XpRewardsRoleID` :
 | Attribute | Type | Translation | Description
@@ -315,6 +325,19 @@ privateStats:
 - Kick
 - Ban
 - Total ban duration
+# Should this plug-in create a SSS Profile for security purposes ? :
+securityStatsEnabled: false
+# A list of stats that can be used for security purposes :
+securityStats:
+- Kick
+- Ban
+- Total ban duration
+# In what color should XP console messages be sent ? :
+xpConsoleColor: grey
+# In what color should level console messages be sent ? :
+levelConsoleColor: grey
+# In what color should big level console messages be sent ? :
+bigLevelConsoleColor: grey
 }
 ```
 
@@ -351,6 +374,7 @@ revokeDNTOkMessage: Data successfully deleted.
 noPlayerWithIDErrorMessage: No player with this ID was found.
 noPlayerWithNicknameErrorMessage: No player with this nickname was found.
 noPermissionErrorMessage: You need the 'vanilla.PlayerSensitiveDataAccess' to access private stats.
+seeProfilErrorMessage: This player's SSS Profile isn't accessible.
 seeProfilOkMessage: You should see a SSS Profile.
 translationDictionnary:
   First login: First login
