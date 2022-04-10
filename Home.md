@@ -86,6 +86,7 @@ This plug-in brings 3 new commands :
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
 | securityStatsEnabled | bool | Should this plug-in create a SSS Profile for security purposes ? If yes, then every player who connects will get a SSS Profile. This SSS Profile might not behave the same way though so setting this to `true` isn't reccomended but if you do there shouldn't be any errors. |
 | securityStats | List<string> | A list of stats that can be used for security purposes, they can be changed in order to store values even if the player enabled "Do Not Track" (DNT) and didn't give their consent. It will only be used if you enabled `securityStatsEnabled`. YOU SHOULDN'T PUT IN THIS LIST STATS WHICH AREN'T USED TO ENSURE SECURITY AS IT'S FORBIDDEN (PLAYERS CAN EASILY VERIFY WHETHER YOU'RE ABUSING OF THIS CONFIG OR NOT). |
+| securityStatsInverted | bool | Should securityStats be inverted ? If they are then stats which aren't contained in `securityStats` will be considered as stats that ensure security. It can be useful if you have a lot of stats for security purposes but in that case you'll have to add non security stats in `securityStats`. |
 | xpConsoleColor | string | In what color should XP console messages be sent ? |
 | levelConsoleColor | string | In what color should level console messages be sent ? |
 | bigLevelConsoleColor | string | In what color should big level console messages be sent ? |
@@ -332,6 +333,8 @@ securityStats:
 - Kick
 - Ban
 - Total ban duration
+# Should securityStats be inverted ? :
+securityStatsInverted: false
 # In what color should XP console messages be sent ? :
 xpConsoleColor: grey
 # In what color should level console messages be sent ? :
