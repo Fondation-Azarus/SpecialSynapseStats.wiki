@@ -111,6 +111,7 @@ This plug-in brings 3 new commands :
 | scpKillAssistXp | float | scpKillAssistMessage | The amount of XP rewarded when one of the player's allies kill a SCP. Depending on `warheadScpKillAssist` the player might get the XP reward if they're part of the SCP foundation staff when the SCP is killed by the Alpha Warhead. |
 | scpEscapeXp | float | scpEscapeMessage | The amount of XP rewarded when a SCP escapes. |
 | warheadXp | float | warheadMessage | The amount of XP rewarded when the Alpha Warhead explodes. |
+
 *Note : `roleType`/`roleKillXp` and `teamKillXp` are respectively based on Role Types and Teams, which can really mess with Custom Roles, therefore you shouldn't use them if you don't know what you're doing, but to make it simple : The Role Type is like the appearance (for example : a Custom Role could have the appearance (= Role Type) of a Class-D while having a completely different Role/Team ID).*
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
