@@ -13,7 +13,7 @@ The SSS Profile is a list of datum that each player (who hasn't enabled "Do Not 
 If you enabled `securityStatsEnabled` then every player who connects will receive a SSS Profile if they don't already have one.
 
 It can be accessed by the `.SSSProfile` command by other players (except if the player enabled "Do Not Track" (DNT) and didn't give their consent) as well as the player itself.
-The player can see all their data but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see their private data (which you can configure).
+The player can see all their data (by default) but other players (except moderators with the `vanilla.PlayerSensitiveDataAccess` permission) can't see their private data (which you can configure).
 Every datum which isn't handled by this plug-in will also be included (so basically every datum is included).
 
 
@@ -84,28 +84,34 @@ This plug-in brings 3 new commands :
 | spawnClassRegister | bool | Should player spawning in a specific class be registered ? |
 | itemUseRegister | bool | Should item usage be registered ? |
 | privateStats | List<string> | A list of stats that should be private (don't use the translation, instead use the key). |
-| securityStatsEnabled | bool | Should this plug-in create a SSS Profile for security purposes ? If yes, then every player who connects will get a SSS Profile. This SSS Profile might not behave the same way though so setting this to `true` isn't reccomended but if you do there shouldn't be any errors. |
+| securityStatsEnabled | bool | Should this plug-in create a SSS Profile for security purposes ? If yes, then every player who connects will get a SSS Profile. This SSS Profile might not behave the same way though so setting this to `true` isn't recommended but if you do there shouldn't be any errors. |
 | securityStats | List<string> | A list of stats that can be used for security purposes, they can be changed in order to store values even if the player enabled "Do Not Track" (DNT) and didn't give their consent. It will only be used if you enabled `securityStatsEnabled`. YOU SHOULDN'T PUT IN THIS LIST STATS WHICH AREN'T USED TO ENSURE SECURITY AS IT'S FORBIDDEN (PLAYERS CAN EASILY VERIFY WHETHER YOU'RE ABUSING OF THIS CONFIG OR NOT). |
 | securityStatsInverted | bool | Should securityStats be inverted ? If they are then stats which aren't contained in `securityStats` will be considered as stats that ensure security. It can be useful if you have a lot of stats for security purposes but in that case you'll have to add non security stats in `securityStats`. |
 | xpConsoleColor | string | In what color should XP console messages be sent ? |
 | levelConsoleColor | string | In what color should level console messages be sent ? |
 | bigLevelConsoleColor | string | In what color should big level console messages be sent ? |
+| secretStats | List<string> | A list of stats that should be hidden when using the `.SSSProfile` command, stats cannot be hidden if they are included in `securityStats` while `securityStatsEnabled` is equal to `true`. |
+| secretStatString | string | Stats that contain this `string` will automatically be considered as secret when using the `.SSSProfile` command. |
+
 
 `XpRewardsRoleID` :
 | Attribute | Type | Translation | Description
 | :------------: | :-----: | :--------: | :------ |
 | roleID | int |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role ID. |
-| team | Team |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his team if one with his Role ID doesn't exist. |
+| teamID | int |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Team ID if one with his Role ID doesn't exist. |
+| roleType | RoleType |  | When a player does specific actions, this plug-in will try to find a `XpRewardsRoleID` with his Role Type if one with his Role/Team ID doesn't exist. |
 | survivalXp | float |  | The amount of XP rewarded each minute while alive. |
 | escapeXp | float | escapeMessage | The amount of XP rewarded for escaping. |
 | escapeAssistXp | float | escapeAssistMessage | The amount of XP rewarded to the player's allies when the player escapes, they may need to be in surface zone depending on `assistEscapeSurfaceZone`. |
 | captureXp | float | captureMessage | The amout of XP rewarded for capturing an ennemy and extracting them. |
-| roleIDKillXp | IDictionary<int, float> | killMessage | A list containing the amout of XP rewarded for killing an ennemy with a specific Role ID. |
-| teamKillXp | IDictionary<Team, float> | killMessage | A list containing the amout of XP rewarded for killing an ennemy part of a specific Team, only works if this ennemy's Role ID wasn't included in `roleIDKillXp`. |
+| roleIDKillXp | IDictionary<int, float> | killMessage | A list containing the amout of XP rewarded for killing a victim with a specific Role ID. |
+| teamIDKillXp | IDictionary<int, float> | killMessage | A list containing the amout of XP rewarded for killing a victim with a specific Team ID, only works if victim's Role ID wasn't included in `roleIDKillXp`. |
+| roleKillXp | IDictionary<RoleType, float> | killMessage | A list containing the amout of XP rewarded for killing a victim with a specific Role Type, only works if victim's Role/Team ID wasn't included in `roleIDKillXp`, nor in `teamIDKillXp`. |
+| teamKillXp | IDictionary<Team, float> | killMessage | A list containing the amout of XP rewarded for killing a victim part of a specific Team, only works if victim's Role/Team ID and RoleType wasn't included in `roleIDKillXp`, `teamIDKillXp`, nor `teamKillXp`. |
 | scpKillAssistXp | float | scpKillAssistMessage | The amount of XP rewarded when one of the player's allies kill a SCP. Depending on `warheadScpKillAssist` the player might get the XP reward if they're part of the SCP foundation staff when the SCP is killed by the Alpha Warhead. |
 | scpEscapeXp | float | scpEscapeMessage | The amount of XP rewarded when a SCP escapes. |
 | warheadXp | float | warheadMessage | The amount of XP rewarded when the Alpha Warhead explodes. |
-
+*Note : `roleType`/`roleKillXp` and `teamKillXp` are respectively based on Role Types and Teams, which can really mess with Custom Roles, therefore you shouldn't use them if you don't know what you're doing, but to make it simple : The Role Type is like the appearance (for example : a Custom Role could have the appearance (= Role Type) of a Class-D while having a completely different Role/Team ID).*
 
 Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
 ```
@@ -130,7 +136,8 @@ nmbrLevelNeededBigLevel: 35
 # The amount of XP a specific role or team should get for a specific action :
 listXpRewardsRoleID:
 - roleID: 1
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 5
   escapeXp: 100
   escapeAssistXp: 0
@@ -138,56 +145,68 @@ listXpRewardsRoleID:
   roleIDKillXp:
     6: 20
     15: 35
-  teamKillXp:
-    MTF: 40
-    SCP: 80
+  teamIDKillXp:
+    1: 40
+    0: 80
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 6
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 6
   escapeXp: 100
   escapeAssistXp: 0
   captureXp: 0
   roleIDKillXp:
     1: 10
-  teamKillXp:
-    CHI: 40
-    SCP: 100
+  teamIDKillXp:
+    2: 40
+    0: 100
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 50
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 15
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 7
   escapeXp: 0
   escapeAssistXp: 50
   captureXp: 50
   roleIDKillXp:
     1: 8
-  teamKillXp:
-    CHI: 35
-    SCP: 100
+  teamIDKillXp:
+    2: 35
+    0: 100
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 50
   scpEscapeXp: 0
   warheadXp: 0
-- roleID: 0
-  team: MTF
+- roleID: -1
+  teamID: 1
+  roleType: None
   survivalXp: 7
   escapeXp: 0
   escapeAssistXp: 60
   captureXp: 35
   roleIDKillXp:
     1: 10
-  teamKillXp:
-    CHI: 30
-    SCP: 100
+  teamIDKillXp:
+    2: 30
+    0: 100
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 50
   scpEscapeXp: 0
   warheadXp: 0
-- roleID: 0
-  team: CHI
+- roleID: -1
+  teamID: 2
+  roleType: None
   survivalXp: 7
   escapeXp: 0
   escapeAssistXp: 20
@@ -195,14 +214,17 @@ listXpRewardsRoleID:
   roleIDKillXp:
     6: 5
     15: 20
-  teamKillXp:
-    MTF: 30
-    SCP: 10
+  teamIDKillXp:
+    1: 30
+    0: 10
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 0
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2.5
   escapeXp: 30
   escapeAssistXp: 0
@@ -211,14 +233,17 @@ listXpRewardsRoleID:
     1: 5
     6: 5
     15: 5
-  teamKillXp:
-    CHI: 3
-    MTF: 5
+  teamIDKillXp:
+    2: 3
+    1: 5
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 9
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2.5
   escapeXp: 30
   escapeAssistXp: 0
@@ -227,14 +252,17 @@ listXpRewardsRoleID:
     1: 5
     6: 5
     15: 5
-  teamKillXp:
-    CHI: 3
-    MTF: 5
+  teamIDKillXp:
+    2: 3
+    1: 5
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 5
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 5
   escapeXp: 50
   escapeAssistXp: 0
@@ -243,36 +271,45 @@ listXpRewardsRoleID:
     1: 4
     6: 4
     15: 4
-  teamKillXp:
-    CHI: 3
-    MTF: 4
+  teamIDKillXp:
+    2: 3
+    1: 4
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 3
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2
   escapeXp: 10
   escapeAssistXp: 0
   captureXp: 0
   roleIDKillXp: 
+  teamIDKillXp: 
+  roleKillXp: 
   teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 7
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2
   escapeXp: 0
   escapeAssistXp: 0
   captureXp: 0
   roleIDKillXp: 
+  teamIDKillXp: 
+  roleKillXp: 
   teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 17
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2.5
   escapeXp: 50
   escapeAssistXp: 0
@@ -281,14 +318,17 @@ listXpRewardsRoleID:
     1: 5
     6: 5
     15: 5
-  teamKillXp:
-    CHI: 4
-    MTF: 5
+  teamIDKillXp:
+    2: 4
+    1: 5
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
 - roleID: 16
-  team: SCP
+  teamID: -1
+  roleType: None
   survivalXp: 2.5
   escapeXp: 50
   escapeAssistXp: 0
@@ -297,9 +337,11 @@ listXpRewardsRoleID:
     1: 5
     6: 5
     15: 5
-  teamKillXp:
-    CHI: 4
-    MTF: 5
+  teamIDKillXp:
+    2: 4
+    1: 5
+  roleKillXp: 
+  teamKillXp: 
   scpKillAssistXp: 0
   scpEscapeXp: 0
   warheadXp: 0
@@ -341,6 +383,10 @@ xpConsoleColor: grey
 levelConsoleColor: grey
 # In what color should big level console messages be sent ? :
 bigLevelConsoleColor: grey
+# A list of stats that should be hidden when using the `.SSSProfile` command, stats cannot be hidden if they are used for security purposes :
+secretStats: ::lcb::::rcb::
+# A string that automatically turns stats which contain this string into a secret stat :
+secretStatString: SecretStat
 }
 ```
 
