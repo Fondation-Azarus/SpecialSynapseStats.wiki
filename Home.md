@@ -5,6 +5,8 @@ This plug-in can also be included in your own ones if you want to use the stat s
 _I'm not natively English so don't be surprised if you find some errors or weird sentences._
 _When talking about data I will use the word datum for singular and data for plural as it's seems to be the correct way of reffering to these things if I believe the information I've found online._
 
+All Role IDs, Team IDs, Roletypes, etc... can be found [here](https://docs.synapsesl.xyz/resources).
+
 ***
 
 ## SSS Profile
@@ -396,7 +398,7 @@ secretStatString: SecretStat
 ## Translations
 
 You can hide the hint message from a player when he receives XP by writing "none".
-As you ay have noticed, at the end of translations there is a `Dictionnary` (`translationDictionnary`), this `Dictionnary` is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
+As you may have noticed, at the end of translations there is a `Dictionnary` (`translationDictionnary`), this `Dictionnary` is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
 
 
 Default translations :
