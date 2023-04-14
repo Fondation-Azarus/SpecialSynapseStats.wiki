@@ -55,13 +55,15 @@ Depending on your configs SpecialSynapseStats can also regiter specific item usa
 
 ***
 
-## Commands
-This plug-in brings 3 new commands :
-| Command | Function |
-| :-------------: | :------ |
-| .ConsentDNT | Allows the server to store data about the player even if the player enabled "DoNotTrack". |
-| .RevokeConsentDNT | Revokes the player's consent to store data and deletes all their already existing data except if you enabled `securityStatsEnabled`, in that case it will reinitialize every dataum except those used for security purposes. |
-| .SSSProfile {Someone's nickname or ID} {'staff' if you want to see someone else's private stats} | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
+## Commands TO DO
+This plug-in brings 5 new commands :
+| Command | Permission | Function |
+| :-------------: | :--------: | :------ |
+| .ConsentDNT |  | Allows the server to store data about the player even if the player enabled "DoNotTrack". |
+| .RevokeConsentDNT |  | Revokes the player's consent to store data and deletes all their already existing data except if you enabled `securityStatsEnabled`, in that case it will reinitialize every dataum except those used for security purposes. |
+| .SSSProfile [Someone's nickname or ID] ['staff' if you want to see someone else's private stats] |  | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
+| .SetData [] [] [IDs] | SpecialSynapseStats.SetData | TO DO |
+| .GiveXP [XP amount] [IDs] | SpecialSynapseStats.GiveXP | TO DO |
 
 ***
 
