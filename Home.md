@@ -22,7 +22,7 @@ Every datum which isn't handled by this plug-in will also be included (so basica
 
 ***
 
-## Registered data
+## Registered data TO DO
 Data are stored using Synapse's DataBase system, they are stored inside a `Dictionary`, the `Dictionary` class stores keys and their corresponding value. Both the key and the value are `string`s.
 
 ![Dictionary Synapse](https://user-images.githubusercontent.com/59416055/158857335-75fe71af-17d2-4f24-8c1f-7e95bd7554e1.png)
@@ -62,7 +62,7 @@ This plug-in brings 5 new commands :
 | .ConsentDNT |  | Allows the server to store data about the player even if the player enabled "DoNotTrack". |
 | .RevokeConsentDNT |  | Revokes the player's consent to store data and deletes all their already existing data except if you enabled `securityStatsEnabled`, in that case it will reinitialize every dataum except those used for security purposes. |
 | .SSSProfile [Someone's nickname or ID] ['staff' if you want to see someone else's private stats] |  | Shows a SSS profile. Only players with the `vanilla.PlayerSensitiveDataAccess` permission can use the "staff" argument. |
-| .SetData [] [] [IDs] | SpecialSynapseStats.SetData | TO DO |
+| .SetData [] [] [IDs] | SpecialSynapseStats.SetData | TO DO Tries to find the key first (also works with translations), if it doesn't exist it will create it. |
 | .GiveXP [XP amount] [IDs] | SpecialSynapseStats.GiveXP | TO DO |
 
 ***
@@ -118,7 +118,7 @@ This plug-in brings 5 new commands :
 
 *Note : `roleType`/`roleKillXp` and `teamKillXp` are respectively based on Role Types and Teams, which can really mess with Custom Roles, therefore you shouldn't use them if you don't know what you're doing, but to make it simple : The Role Type is like the appearance (for example : a Custom Role could have the appearance (= Role Type) of a Class-D while having a completely different Role/Team ID).*
 
-Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards)
+Default configs : (You shouldn't use them without any changes or expect **very** imbalanced XP rewards) TO DO
 ```
 [SpecialSynapseStats]
 {
@@ -403,7 +403,7 @@ You can hide the hint message from a player when he receives XP by writing "none
 As you may have noticed, at the end of translations there is a `Dictionnary` (`translationDictionnary`), this `Dictionnary` is used to translate a key before it's shown to a player via the `.SSSProfile` command, with this list you can translate any datum including data which aren't handled by this plug-in.
 
 
-Default translations :
+Default translations : TO DO
 ```
 [ENGLISH]
 {
